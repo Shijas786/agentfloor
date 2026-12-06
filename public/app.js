@@ -6,14 +6,26 @@ const time = (ts) => new Date(ts).toLocaleTimeString();
 let state = null;
 let busy = false;
 
+let localAPI = null;
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: { 'content-type': 'application/json' },
-    ...options,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.ok === false) throw new Error(data.error || res.statusText);
-  return data;
+  if (localAPI) return localAPI(path, options);
+  try {
+    const res = await fetch(path, {
+      headers: { 'content-type': 'application/json' },
+      ...options,
+    });
+    const type = res.headers.get('content-type') || '';
+    if (!type.includes('application/json')) throw new Error('non-json response');
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) throw new Error(data.error || res.statusText);
+    return data;
+  } catch (err) {
+    if (!localAPI) {
+      localAPI = (await import('./local-api.js')).default;
+      return localAPI(path, options);
+    }
+    throw err;
+  }
 }
 
 function badge(mode) {
