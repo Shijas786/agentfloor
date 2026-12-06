@@ -162,4 +162,10 @@ $('#quoteForm').addEventListener('submit', async (e) => {
 setInterval(() => { $('#clock').textContent = new Date().toLocaleString(); }, 1000);
 refresh();
 setInterval(refresh, 2500);
-if (location.search.includes('demo=1')) $('#demoBtn').click();
+const params = new URLSearchParams(location.search);
+if (params.get('demo') === '1') $('#demoBtn').click();
+if (params.get('ens')) {
+  $('#ensForm [name=name]').value = params.get('ens');
+  setTimeout(() => $('#ensForm').requestSubmit(), 1400);
+}
+if (params.get('quote') === '1') setTimeout(() => $('#quoteForm').requestSubmit(), 1600);
