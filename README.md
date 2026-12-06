@@ -26,6 +26,7 @@ No dependencies are required for the demo server (Node 18+).
 - Local: `http://localhost:3000/?demo=1` runs the scripted live loop.
 - Public demo: <https://agentfloor.surge.sh/?demo=1> — static build with the client-side market engine; chain receipts are clearly labeled simulated.
 - Deep link: `https://agentfloor.surge.sh/?demo=1&ens=swapdesk.agentfloor.eth&quote=1` auto-runs the demo and both lookup tools.
+- Demo video: <https://github.com/Shijas786/agentfloor/blob/main/demo/agentfloor-demo.mp4> — 2:02 screen capture, no AI voiceover.
 
 ## Sponsor integrations
 
