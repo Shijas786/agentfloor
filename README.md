@@ -24,7 +24,8 @@ No dependencies are required for the demo server (Node 18+).
 ## Live demo
 
 - Local: `http://localhost:3000/?demo=1` runs the scripted live loop.
-- Public demo link: _to be added before submission_.
+- Public demo: <https://agentfloor.surge.sh/?demo=1> — static build with the client-side market engine; chain receipts are clearly labeled simulated.
+- Deep link: `https://agentfloor.surge.sh/?demo=1&ens=swapdesk.agentfloor.eth&quote=1` auto-runs the demo and both lookup tools.
 
 ## Sponsor integrations
 
@@ -60,8 +61,8 @@ This project was built with heavy AI assistance (Devin). Shijas directed the pro
 
 ## Submission checklist
 
-- [ ] Public GitHub repo with incremental commits
-- [ ] Public live demo URL (not login-gated)
+- [x] Public GitHub repo with incremental commits
+- [x] Public live demo URL (not login-gated) — https://agentfloor.surge.sh
 - [ ] 2–4 minute demo video, 720p+, human voice
 - [ ] ENSv2 Sepolia names registered and resolving
 - [ ] Hedera testnet payments + HCS ledger
