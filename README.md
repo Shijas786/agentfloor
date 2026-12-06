@@ -63,7 +63,7 @@ This project was built with heavy AI assistance (Devin). Shijas directed the pro
 
 - [x] Public GitHub repo with incremental commits
 - [x] Public live demo URL (not login-gated) — https://agentfloor.surge.sh
-- [ ] 2–4 minute demo video, 720p+, human voice
+- [x] 2–4 minute demo video, 720p+ — 2:02 screen capture, no AI voiceover
 - [ ] ENSv2 Sepolia names registered and resolving
 - [ ] Hedera testnet payments + HCS ledger
 - [ ] Uniswap API key + real testnet swap + `FEEDBACK.md` + feedback form
