@@ -30,15 +30,24 @@ function simulatedQuote({ chainId, tokenIn, tokenOut, amountIn }) {
 export async function quote({ chainId = '1301', tokenIn = 'ETH', tokenOut = 'USDC', amountIn = '1000000000000000' }) {
   if (process.env.UNISWAP_API_KEY) {
     try {
-      const params = new URLSearchParams({
-        chainId: String(chainId),
-        tokenIn: resolveToken(tokenIn),
-        tokenOut: resolveToken(tokenOut),
-        amountIn: String(amountIn),
-        type: 'EXACT_INPUT',
-      });
-      const res = await fetch(`${API}/quote?${params}`, {
-        headers: { 'x-api-key': process.env.UNISWAP_API_KEY, accept: 'application/json' },
+      const cid = Number(chainId);
+      const res = await fetch(`${API}/quote`, {
+        method: 'POST',
+        headers: {
+          'x-api-key': process.env.UNISWAP_API_KEY,
+          'content-type': 'application/json',
+          accept: 'application/json',
+        },
+        body: JSON.stringify({
+          tokenIn: resolveToken(tokenIn),
+          tokenOut: resolveToken(tokenOut),
+          tokenInChainId: cid,
+          tokenOutChainId: cid,
+          type: 'EXACT_INPUT',
+          amount: String(amountIn),
+          swapper: process.env.UNISWAP_SWAPPER || '0x0000000000000000000000000000000000000001',
+          slippageTolerance: 0.5,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) return { mode: 'live', chainId: String(chainId), tokenIn: resolveToken(tokenIn), tokenOut: resolveToken(tokenOut), amountIn: String(amountIn), ...data };
